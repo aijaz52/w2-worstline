@@ -1,0 +1,38 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the entry
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify the entry
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from "node:assert/strict";
+          import { execFileSync } from "node:child_process";
+          import { readFileSync } from "node:fs";
+
+          const text = readFileSync("text.txt", "utf8");
+          const entry = text.trimEnd();
+          assert.ok(entry.length > 0, "The entry must not be empty.");
+          assert.ok([...entry].length <= 200, "The entry must fit in 200 characters.");
+          assert.ok(!/[\r\n]/.test(entry), "The entry must be a single line.");
+          assert.equal(entry, entry.trim(), "The entry must have no surrounding spaces.");
+          assert.equal(execFileSync(process.execPath, ["main.ts"], { encoding: "utf8" }), text);
+          assert.ok(readFileSync("README.md", "utf8").includes(`> ${entry}`));
+          console.log(`Build passing: ${[...entry].length}/200 characters.`);
+          NODE
