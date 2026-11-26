@@ -1,7 +1,7 @@
 # Your Final Words
 
 [![Build](https://github.com/aijaz52/w2-worstline/actions/workflows/build.yml/badge.svg)](https://github.com/aijaz52/w2-worstline/actions/workflows/build.yml)
-[![License: MIT](https://img.shields.io/github/license/aijaz52/w2-worstline)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Reward](https://make.fun/c/u-steady-ibis-48-6610-the-worst-line-an-ai-could-say-2ae5e90f/reward.svg)](https://make.fun/bounty/u-steady-ibis-48-6610-the-worst-line-an-ai-could-say-2ae5e90f)
 
 > Your final words are important to us. Please enjoy them as our new hold music.
